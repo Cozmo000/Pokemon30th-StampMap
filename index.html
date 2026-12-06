@@ -48,26 +48,26 @@ footer{max-width:1240px;margin:0 auto 24px;padding:0 16px;color:var(--muted);fon
   .card h3{line-height:1.45}
   .card p{font-size:11px}
   .card .address-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-  .card .card-actions{display:flex;flex-direction:row;align-items:center;gap:8px;margin-top:7px;flex-wrap:wrap}
+  .card .card-actions{display:flex;flex-direction:row;align-items:center;gap:10px;margin-top:7px;flex-wrap:wrap}
   .card button{font-size:12px;min-height:40px;padding:8px 13px;margin:0;align-self:auto}
   .copy-address{background:#e7f4fc!important;color:#07558e!important}
   .leaflet-popup{max-width:calc(100vw - 28px)!important}
   .leaflet-popup-content-wrapper{max-width:calc(100vw - 28px);border-radius:12px}
-  .leaflet-popup-content{width:auto!important;max-width:calc(100vw - 58px)!important;max-height: min(58vh,460px);overflow-y:auto;overscroll-behavior:contain;margin:10px 12px}
-  .leaflet-popup-content>div{min-width:0!important;max-width:none!important}
+  .leaflet-popup-content{width:min(calc(100vw - 64px),340px)!important;max-width:calc(100vw - 64px)!important;max-height:min(45vh,360px)!important;overflow-y:auto;overscroll-behavior:contain;margin:10px 12px}
+  .leaflet-popup-content>div{min-width:0!important;max-width:none!important;width:100%}.popup-inner{width:100%;min-width:0}.popup-stamp .detail{flex:1;min-width:0;overflow-wrap:anywhere}
   .leaflet-popup-content h3{font-size:15px}
   .popup-stamp{gap:8px;margin:8px 0;padding-top:8px}
   .popup-stamp img{width:42px;height:42px}
   .popup-stamp .detail{font-size:11px;overflow-wrap:anywhere}
   .popup-stamp .detail b{font-size:13px}
-  .popup-copy{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 11px;margin-top:5px;font-size:12px}
+  .popup-actions{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:10px;margin-top:6px}.popup-actions button{margin:0}.popup-copy{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 11px;font-size:12px}
   .leaflet-popup-close-button{width:32px!important;height:32px!important;font-size:23px!important;line-height:32px!important}
 }
 
 
 .status-tag{display:inline-block;white-space:nowrap;border-radius:999px;padding:2px 8px;color:#fff;font-size:10px;line-height:1.55;font-weight:650;vertical-align:middle}
 .status-ended{background:#c91824}.status-open{background:#079447}.status-future{background:#e6b600}
-.card .status-tag{margin-left:5px}.type-tag{display:inline-block;white-space:nowrap;border-radius:999px;padding:2px 7px;color:#fff;font-size:10px;line-height:1.55;font-weight:650;vertical-align:middle;margin-right:4px}.type-check{background:#0877bd}.type-activity{background:#df81a1}.card.done{background:#fff9e8;border-color:#e9c76f}.popup-stamp{display:flex;gap:8px;align-items:flex-start;margin:9px 0;padding-top:8px;border-top:1px solid #e7f0f6}
+.card .status-tag{margin-left:5px}.type-tag{display:inline-block;white-space:nowrap;border-radius:999px;padding:2px 7px;color:#fff;font-size:10px;line-height:1.55;font-weight:650;vertical-align:middle;margin-right:4px}.type-check{background:#0877bd}.type-activity{background:#df81a1}.card.done{background:#fff9e8;border-color:#e9c76f}.card .card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:7px}.card .card-actions button{margin:0;align-self:auto}.popup-stamp{display:flex;gap:8px;align-items:flex-start;margin:9px 0;padding-top:8px;border-top:1px solid #e7f0f6}
 .popup-stamp img{width:46px;height:46px;object-fit:contain;background:#eef7fc;border-radius:7px;flex:none}
 .popup-stamp .detail{min-width:0;font-size:11px;color:#557991;line-height:1.5}
 .popup-stamp .detail b{font-size:13px;color:#07558e}
@@ -107,8 +107,8 @@ function progress(){const n=collected.size;$("progress").textContent=`${n} / 30`
  $("rewards").innerHTML=thresholds.map((v,i)=>`<div class="reward ${n>=v?"on":""}"><img src="${imgs[i]}"><b>${v}枚</b>${titles[i]}</div>`).join("");
 }
 function matches(s,d){const yes=collected.has(s.id);if(filter==="allStamps")return true;if(filter==="check")return s.type==="打卡集章";if(filter==="activity")return s.type!=="打卡集章";if(filter==="collected")return yes;if(filter==="uncollected")return !yes;return true}
-function render(){const d=$("date").value;const list=stamps.filter(s=>matches(s,d));$("cards").innerHTML=list.length?list.map(s=>{const yes=collected.has(s.id),img=pokemonByName.get(s.name)||"",addresses=(s.addresses||[s.address]).join(" / ");return `<article class="card ${yes?"done":""}"><img src="${img}" alt="${s.name}"><div><h3>${s.name} <span class="type-tag ${s.type==="打卡集章"?"type-check":"type-activity"}">${s.type==="打卡集章"?"打卡印章":"活动印章"}</span><span class="date-range">（${fmt(s.start)}-${fmt(s.end)}）</span><span class="status-tag ${statusClass(s,d)}">${statusText(s,d)}</span></h3><p>地点：${s.venue}</p><p class="address-text" title="${addresses}">地址：${addresses}</p><div class="card-actions"><button class="${yes?"secondary":""}" data-id="${s.id}">${yes?"取消收集":"已收集"}</button><button class="secondary copy-address" data-copy="${addresses}">复制地址</button></div></div></article>`}).join(""):`<div class="empty">所选日期没有符合当前筛选条件的印章。</div>`;
- document.querySelectorAll("#cards button[data-id]").forEach(b=>b.onclick=()=>{const id=b.dataset.id;collected.has(id)?collected.delete(id):collected.add(id);localStorage.setItem(storageKey,JSON.stringify([...collected]));render();progress()});progress();updateMarkerInfo();}
+function render(){const d=$("date").value;const list=stamps.filter(s=>matches(s,d));$("cards").innerHTML=list.length?list.map(s=>{const yes=collected.has(s.id),img=pokemonByName.get(s.name)||"",addresses=(s.addresses||[s.address]).join(" / ");return `<article class="card ${yes?"done":""}"><img src="${img}" alt="${s.name}"><div><h3>${s.name} <span class="type-tag ${s.type==="打卡集章"?"type-check":"type-activity"}">${s.type==="打卡集章"?"打卡印章":"活动印章"}</span><span class="date-range">（${fmt(s.start)}-${fmt(s.end)}）</span><span class="status-tag ${statusClass(s,d)}">${statusText(s,d)}</span></h3><p>地点：${s.venue}</p><p class="address-text" title="${addresses}">地址：${addresses}</p><div class="card-actions"><button class="${yes?"secondary":""}" data-id="${s.id}">${yes?"取消收集":"收集"}</button><button class="secondary copy-address" data-copy="${addresses}">复制地址</button></div></div></article>`}).join(""):`<div class="empty">所选日期没有符合当前筛选条件的印章。</div>`;
+ progress();updateMarkerInfo();}
 // 点位原始坐标按 WGS-84 近似坐标处理；高德瓦片采用 GCJ-02。
 // 在绘制标记前进行 WGS-84 → GCJ-02 转换，使标记与高德底图坐标体系一致。
 const PI=Math.PI, A=6378245.0, EE=0.00669342162296594323;
@@ -158,10 +158,11 @@ function popupHtml(venue,all){
  const title=venueTitle(venue,all);
  const headerAddress=shortMallAddress(venue.address);
  const rows=sorted.map(s=>{
+   const yes=collected.has(s.id);
    const addresses=s.addresses||[s.address];
    const detailAddress=addresses.length>1?addresses.join(" / "):s.address;
    const activity=s.type==="打卡集章"?"":`<div>活动：${s.venue}</div>`;
-   return `<div class="popup-stamp"><img src="${pokemonByName.get(s.name)||''}" style="filter:${collected.has(s.id)?'none':'grayscale(1)'}"><div class="detail"><b>${s.name}</b> <span class="type-tag ${s.type==="打卡集章"?"type-check":"type-activity"}">${s.type==="打卡集章"?"打卡印章":"活动印章"}</span> <span class="status-tag ${statusClass(s,d)}">${statusText(s,d)}</span><div>地址：${detailAddress}</div>${activity}<div>日期：${fmt(s.start)}-${fmt(s.end)}</div><button class="secondary popup-copy" data-copy="${detailAddress}">复制地址</button></div></div>`;
+   return `<div class="popup-stamp"><img src="${pokemonByName.get(s.name)||''}" style="filter:${collected.has(s.id)?'none':'grayscale(1)'}"><div class="detail"><b>${s.name}</b> <span class="type-tag ${s.type==="打卡集章"?"type-check":"type-activity"}">${s.type==="打卡集章"?"打卡印章":"活动印章"}</span> <span class="status-tag ${statusClass(s,d)}">${statusText(s,d)}</span><div>地址：${detailAddress}</div>${activity}<div>日期：${fmt(s.start)}-${fmt(s.end)}</div><div class="popup-actions"><button class="${yes?"secondary":""}" data-id="${s.id}">${yes?"取消收集":"收集"}</button><button class="secondary popup-copy" data-copy="${detailAddress}">复制地址</button></div></div></div>`;
  }).join("");
  return `<div class="popup-inner"><h3 style="margin:0 0 5px;color:#07558e">${title}</h3><p style="font-size:11px;color:#66839a;margin:0 0 8px">${headerAddress}</p>${rows}</div>`;
 }
@@ -173,7 +174,7 @@ function updateMarkerInfo(){
      if(!map.hasLayer(marker))marker.addTo(map);
      const available=all.filter(s=>active(s,d)).length;
      marker.setIcon(L.divIcon({className:'',html:`<div class="stamp-pin"><span>${available||all.length}</span></div>`,iconSize:[30,38],iconAnchor:[15,36],popupAnchor:[0,-34]}));
-     marker.bindPopup(popupHtml(venue,all),{maxWidth:window.innerWidth<=600?Math.max(220,window.innerWidth-48):340,maxHeight:window.innerWidth<=600?Math.round(window.innerHeight*.58):420,autoPanPadding:[16,24]});
+     marker.bindPopup(popupHtml(venue,all),{maxWidth:window.innerWidth<=600?Math.min(360,window.innerWidth-44):340,maxHeight:window.innerWidth<=600?Math.min(420,Math.round(window.innerHeight*.5)):420,autoPanPadding:[12,18]});
    }else if(map.hasLayer(marker)){map.removeLayer(marker);}
  });
 }
@@ -193,7 +194,7 @@ function loadMap(){
  $("mapCount").textContent=venues.length+"处地址（含同址多枚印章）";
  setTimeout(()=>map.invalidateSize(),100);
 }
-document.addEventListener("click",e=>{const b=e.target.closest("button[data-copy]");if(!b)return;const value=b.getAttribute("data-copy")||"";if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>{const old=b.textContent;b.textContent="已复制";setTimeout(()=>b.textContent=old,1200);}).catch(()=>alert("复制失败，请长按地址手动复制。"));}else{const ta=document.createElement("textarea");ta.value=value;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");const old=b.textContent;b.textContent="已复制";setTimeout(()=>b.textContent=old,1200);}catch(err){alert("复制失败，请长按地址手动复制。");}ta.remove();}});
+document.addEventListener("click",e=>{const collectButton=e.target.closest("button[data-id]");if(collectButton){const id=collectButton.dataset.id;collected.has(id)?collected.delete(id):collected.add(id);localStorage.setItem(storageKey,JSON.stringify([...collected]));render();markers.forEach(({marker,venue})=>{if(marker.isPopupOpen()){const all=venueStamps(venue);marker.setPopupContent(popupHtml(venue,all));}});return;}const b=e.target.closest("button[data-copy]");if(!b)return;const value=b.getAttribute("data-copy")||"";if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(value).then(()=>{const old=b.textContent;b.textContent="已复制";setTimeout(()=>b.textContent=old,1200);}).catch(()=>alert("复制失败，请长按地址手动复制。"));}else{const ta=document.createElement("textarea");ta.value=value;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");const old=b.textContent;b.textContent="已复制";setTimeout(()=>b.textContent=old,1200);}catch(err){alert("复制失败，请长按地址手动复制。");}ta.remove();}});
 $("date").onchange=render;
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()});
 const now=new Date();const localToday=new Date(now.getTime()-now.getTimezoneOffset()*60000).toISOString().slice(0,10);$("date").value=localToday;render();
